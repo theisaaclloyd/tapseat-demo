@@ -45,7 +45,7 @@ const App = () => {
     e.preventDefault();
 
     try {
-      await fetch(`${API_HOST}/update`, {
+      await fetch(`${API_HOST}/claim`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
