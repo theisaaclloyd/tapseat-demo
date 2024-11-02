@@ -9,12 +9,26 @@ const App = () => {
     { message: string; timestamp: number }[]
   >([]);
 
+  const API_HOST = process.env.NEXT_PUBLIC_API_HOST || "http://localhost:4000";
+  const MQTT_HOST = process.env.NEXT_PUBLIC_MQTT_HOST || "ws://localhost:9001";
+
   useEffect(() => {
-    const client = mqtt.connect("ws://localhost:9001");
+    const client = mqtt.connect(`${MQTT_HOST}`, {
+      protocol: "wss",
+      keepalive: 30,
+      protocolVersion: 4,
+      reconnectPeriod: 1000,
+      connectTimeout: 30 * 1000,
+      clean: true,
+    });
 
     client.on("connect", () => {
       console.log("Connected to MQTT broker");
       client.subscribe("updates");
+    });
+
+    client.on("error", (err) => {
+      console.error("MQTT connection error:", err);
     });
 
     client.on("message", (topic, message) => {
@@ -31,7 +45,7 @@ const App = () => {
     e.preventDefault();
 
     try {
-      await fetch("http://localhost:4000/update", {
+      await fetch(`${API_HOST}/update`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -56,7 +70,10 @@ const App = () => {
 
   return (
     <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4">TapSeat</h1>
+      <h1 className="text-2xl font-bold mb-4">TapSeat Live Demo</h1>
+      <p className="mb-2">
+        MQTT Host: {MQTT_HOST}, API Host: {API_HOST}
+      </p>
       <form onSubmit={handleSubmit} className="mb-4">
         <input
           type="text"
