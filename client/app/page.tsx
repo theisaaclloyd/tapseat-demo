@@ -24,7 +24,7 @@ const App = () => {
 
     client.on("connect", () => {
       console.log("Connected to MQTT broker");
-      client.subscribe("updates");
+      client.subscribe("seats");
     });
 
     client.on("error", (err) => {
