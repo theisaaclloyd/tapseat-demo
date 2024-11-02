@@ -33,6 +33,7 @@ const App = () => {
 
     client.on("message", (topic, message) => {
       const update = JSON.parse(message.toString());
+      console.log("Received message:", update);
       setReceivedMessages((prev) => [...prev, update]);
     });
 
