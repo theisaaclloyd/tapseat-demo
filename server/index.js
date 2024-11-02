@@ -4,15 +4,17 @@ const mqtt = require('mqtt');
 const cors = require('cors');
 
 const app = express();
-app.use(cors({
-  origin: 'https://tapseat.live/',
-}));
+app.use(cors());
 app.use(express.json());
 
 const client = mqtt.connect(process.env.MQTT_URL || 'mqtt://localhost:1883');
 
 client.on('connect', () => {
   console.log('Connected to MQTT broker');
+});
+
+app.get('/health', (req, res) => {
+  res.json({ status: 'UP' });
 });
 
 app.post('/claim', (req, res) => {
