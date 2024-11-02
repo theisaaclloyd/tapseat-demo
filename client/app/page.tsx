@@ -9,8 +9,8 @@ const App = () => {
     { message: string; timestamp: number }[]
   >([]);
 
-  const API_HOST = process.env.NEXT_PUBLIC_API_HOST || "http://localhost:4000";
-  const MQTT_HOST = process.env.NEXT_PUBLIC_MQTT_HOST || "ws://localhost:9001";
+  const API_HOST = process.env.NEXT_PUBLIC_API_HOST || "https://api.tapseat.live";
+  const MQTT_HOST = process.env.NEXT_PUBLIC_MQTT_HOST || "wss://mqtt.tapseat.live";
 
   useEffect(() => {
     const client = mqtt.connect(`${MQTT_HOST}`, {
@@ -40,7 +40,7 @@ const App = () => {
     return () => {
       client.end();
     };
-  }, []);
+  }, [MQTT_HOST]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -95,7 +95,7 @@ const App = () => {
         <ul>
           {receivedMessages.map((msg, index) => (
             <li key={index} className="mb-1">
-              {msg.message}; received: {formatTime(new Date(msg.timestamp))}
+              {msg.message}; server: {formatTime(new Date(msg.timestamp))}; received: {formatTime(new Date())}
             </li>
           ))}
         </ul>
