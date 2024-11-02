@@ -5,7 +5,7 @@ const cors = require('cors');
 
 const app = express();
 app.use(cors({
-  origin: 'http://209.38.6.61:3000/',
+  origin: 'https://tapseat.live/',
 }));
 app.use(express.json());
 
