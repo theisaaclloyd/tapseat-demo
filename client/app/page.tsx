@@ -9,8 +9,8 @@ const App = () => {
     { message: string; timestamp: number }[]
   >([]);
 
-  const API_HOST = process.env.NEXT_PUBLIC_API_HOST || "https://api.tapseat.live";
-  const MQTT_HOST = process.env.NEXT_PUBLIC_MQTT_HOST || "wss://mqtt.tapseat.live";
+  const API_HOST = process.env.NEXT_PUBLIC_API_HOST;
+  const MQTT_HOST = process.env.NEXT_PUBLIC_MQTT_HOST;
 
   useEffect(() => {
     const client = mqtt.connect(`${MQTT_HOST}`, {
