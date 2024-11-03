@@ -1,107 +1,91 @@
-"use client";
-import { useState, useEffect } from "react";
-import type { FormEvent } from "react";
-import mqtt from "mqtt";
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, Smartphone, Zap, Users } from "lucide-react";
 
-const App = () => {
-  const [message, setMessage] = useState("");
-  const [receivedMessages, setReceivedMessages] = useState<
-    { message: string; timestamp: number }[]
-  >([]);
-
-  const API_HOST = process.env.NEXT_PUBLIC_API_HOST;
-  const MQTT_HOST = process.env.NEXT_PUBLIC_MQTT_HOST;
-
-  useEffect(() => {
-    const client = mqtt.connect(`${MQTT_HOST}`, {
-      protocol: "wss",
-      keepalive: 30,
-      protocolVersion: 4,
-      reconnectPeriod: 1000,
-      connectTimeout: 30 * 1000,
-      clean: true,
-    });
-
-    client.on("connect", () => {
-      console.log("Connected to MQTT broker");
-      client.subscribe("seats");
-    });
-
-    client.on("error", (err) => {
-      console.error("MQTT connection error:", err);
-    });
-
-    client.on("message", (topic, message) => {
-      const update = JSON.parse(message.toString());
-      console.log("Received message:", update);
-      setReceivedMessages((prev) => [...prev, update]);
-    });
-
-    return () => {
-      client.end();
-    };
-  }, [MQTT_HOST]);
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    try {
-      await fetch(`${API_HOST}/claim`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: `"${message}" - sent: ${formatTime(new Date())}`,
-        }),
-      });
-      setMessage("");
-    } catch (error) {
-      console.error("Error sending message:", error);
-    }
-  };
-
-  const formatTime = (now: Date) => {
-    return now.toLocaleTimeString("en-US", {
-      hour12: false,
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      fractionalSecondDigits: 3,
-    });
-  };
-
+export default function HomePage() {
   return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4">TapSeat Live Demo</h1>
-      <p className="mb-2">
-        MQTT Host: {MQTT_HOST}, API Host: {API_HOST}
-      </p>
-      <form onSubmit={handleSubmit} className="mb-4">
-        <input
-          type="text"
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          className="border p-2 mr-2"
-          placeholder="Enter a message"
-        />
-        <button
-          type="submit"
-          className="bg-blue-500 text-white px-4 py-2 rounded"
-        >
-          Send
-        </button>
-      </form>
-      <div>
-        <h2 className="text-xl font-semibold mb-2">Received Messages:</h2>
-        <ul>
-          {receivedMessages.map((msg, index) => (
-            <li key={index} className="mb-1">
-              {msg.message}; server: {formatTime(new Date(msg.timestamp))}; received: {formatTime(new Date())}
-            </li>
-          ))}
-        </ul>
+    <div className="min-h-screen bg-gray-900 text-white">
+      {/* Hero Section */}
+      <div className="relative">
+        {/* Gradient Orb */}
+        <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[100px] pointer-events-none" />
+
+        {/* Content */}
+        <div className="max-w-5xl mx-auto px-8 pt-20 pb-32">
+          <nav className="flex justify-between items-center mb-20">
+            <div className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 text-transparent bg-clip-text">
+              TapSeat
+            </div>
+            <Link
+              href="/event/pitch"
+              className="px-4 py-2 rounded-full bg-gray-800 hover:bg-gray-700 transition-colors flex items-center gap-2 text-sm"
+            >
+              View Demo <ArrowRight className="w-4 h-4" />
+            </Link>
+          </nav>
+
+          <div className="relative z-10">
+            <h1 className="text-6xl font-bold mb-6">
+              The Future of
+              <span className="block bg-gradient-to-r from-blue-400 to-blue-600 text-transparent bg-clip-text">
+                Event Seating
+              </span>
+            </h1>
+            <p className="text-gray-400 text-xl max-w-2xl mb-12">
+              Experience seamless real-time seat management with TapSeat. Simply
+              tap your phone to claim your spot.
+            </p>
+
+            <Link
+              href="/event/pitch"
+              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 transition-colors px-8 py-4 rounded-xl text-lg font-semibold"
+            >
+              Experience The Pitch
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Features Section */}
+      <div className="border-t border-gray-800">
+        <div className="max-w-5xl mx-auto px-8 py-20">
+          <div className="grid grid-cols-3 gap-8">
+            <div className="p-6 rounded-xl bg-gray-800/50 backdrop-blur-sm">
+              <div className="w-12 h-12 rounded-full bg-blue-600/20 flex items-center justify-center mb-4">
+                <Smartphone className="w-6 h-6 text-blue-400" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Tap to Claim</h3>
+              <p className="text-gray-400">
+                Simply tap your phone on any seat to instantly claim it. No apps
+                required.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-xl bg-gray-800/50 backdrop-blur-sm">
+              <div className="w-12 h-12 rounded-full bg-blue-600/20 flex items-center justify-center mb-4">
+                <Zap className="w-6 h-6 text-blue-400" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Real-time Updates</h3>
+              <p className="text-gray-400">
+                Watch seats update instantly across all devices as they're
+                claimed or vacated.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-xl bg-gray-800/50 backdrop-blur-sm">
+              <div className="w-12 h-12 rounded-full bg-blue-600/20 flex items-center justify-center mb-4">
+                <Users className="w-6 h-6 text-blue-400" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Event Ready</h3>
+              <p className="text-gray-400">
+                Perfect for conferences, theaters, stadiums, and any event with
+                assigned seating.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
-};
-
-export default App;
+}
