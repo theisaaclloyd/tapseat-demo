@@ -68,7 +68,7 @@ export default function HomePage() {
               </div>
               <h3 className="text-lg font-semibold mb-2">Real-time Updates</h3>
               <p className="text-gray-400">
-                Watch seats update instantly across all devices as they're
+                Watch seats update instantly across all devices as they&apos;re
                 claimed or vacated.
               </p>
             </div>

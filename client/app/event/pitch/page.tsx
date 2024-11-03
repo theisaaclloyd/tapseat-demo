@@ -1,12 +1,19 @@
 "use client";
 import React, { useEffect } from "react";
-import { ReactFlow, Background, useNodesState } from "@xyflow/react";
+import { ReactFlow, Background, useNodesState, BackgroundVariant } from "@xyflow/react";
 import { User, UserX, Wifi, WifiOff } from "lucide-react";
 import { useSeats } from "@/hooks/useSeats";
 import "@xyflow/react/dist/style.css";
 
 // Custom node component for the chairs
-const ChairNode = ({ data }) => (
+interface ChairNodeProps {
+  data: {
+    label: string;
+    vacant: boolean;
+  };
+}
+
+const ChairNode = ({ data }: ChairNodeProps) => (
   <div className="relative group">
     <div
       className={`w-40 h-40 ${
@@ -159,13 +166,13 @@ const JudgesSeating = () => {
         fitView
         fitViewOptions={{ padding: 0.5 }}
         className="bg-gray-900"
-        attributionPosition="hidden"
+        proOptions={{ hideAttribution: true }}
         minZoom={0.5}
         maxZoom={1.5}
         zoomOnScroll={false}
         panOnScroll={true}
       >
-        <Background color="#334155" variant="dots" gap={20} size={1} />
+        <Background color="#334155" variant={BackgroundVariant.Dots} gap={20} size={1} />
       </ReactFlow>
       <StageOverlay />
     </div>
