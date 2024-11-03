@@ -24,9 +24,8 @@ services:
     build: ./client
     networks:
       - app_network
-    environment:
-      - NEXT_PUBLIC_API_HOST=https://api.tapseat.live
-      - NEXT_PUBLIC_MQTT_HOST=wss://mqtt.tapseat.live
+    #environment:
+    #  - NEXT_PUBLIC_MQTT_HOST=wss://mqtt.tapseat.live
     depends_on:
       - express
 

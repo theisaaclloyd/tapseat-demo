@@ -26,8 +26,7 @@ COPY . .
 # Learn more here: https://nextjs.org/telemetry
 # Uncomment the following line in case you want to disable telemetry during the build.
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NEXT_PUBLIC_API_HOST = $NEXT_PUBLIC_API_HOST
-ENV NEXT_PUBLIC_MQTT_HOST = $NEXT_PUBLIC_MQTT_HOST
+#ENV NEXT_PUBLIC_MQTT_HOST = $NEXT_PUBLIC_MQTT_HOST
 
 RUN \
   if [ -f yarn.lock ]; then yarn run build; \
@@ -42,8 +41,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NEXT_PUBLIC_API_HOST = $NEXT_PUBLIC_API_HOST
-ENV NEXT_PUBLIC_MQTT_HOST = $NEXT_PUBLIC_MQTT_HOST
+#ENV NEXT_PUBLIC_MQTT_HOST = $NEXT_PUBLIC_MQTT_HOST
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
