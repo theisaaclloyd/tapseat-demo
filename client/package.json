@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@xyflow/react": "^12.3.4",
+    "lucide-react": "^0.454.0",
     "mqtt": "^5.10.1",
     "next": "14.2.15",
     "react": "^18",
