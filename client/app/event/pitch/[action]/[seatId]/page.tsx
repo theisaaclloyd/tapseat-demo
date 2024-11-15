@@ -23,7 +23,7 @@ export default function SeatAction() {
         updateSeatStatus(seatId, action);
         
         // Wait a brief moment for the action to be processed
-        await new Promise(resolve => setTimeout(resolve, 500));
+        //await new Promise(resolve => setTimeout(resolve, 500));
         
         // Redirect back to the main page
         router.push('/event/pitch');

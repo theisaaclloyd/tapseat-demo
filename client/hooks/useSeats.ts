@@ -16,7 +16,8 @@ export const useSeats = () => {
   const [client, setClient] = useState<mqtt.MqttClient | null>(null);
   const [isConnected, setIsConnected] = useState(false);
 
-  const MQTT_HOST = process.env.NEXT_PUBLIC_MQTT_HOST || "https://mqtt.tapseat.live";
+  const MQTT_HOST =
+    process.env.NEXT_PUBLIC_MQTT_HOST || "https://mqtt.tapseat.live";
 
   useEffect(() => {
     const mqttClient = mqtt.connect(MQTT_HOST, {

@@ -1,0 +1,92 @@
+[
+
+  {
+    "id": "table",
+    "type": "tableNode",
+    "position": { "x": 160, "y": 160 },
+    "data": { 
+      "width": 279,
+      "height": 490,
+      "label": "", 
+      "vacant": true
+    }
+  },
+
+  {
+    "id": "T1",
+    "type": "chairNode",
+    "position": { "x": 275, "y": 80 },
+    "data": { "label": "", "vacant": true }
+  },
+
+  {
+    "id": "T2",
+    "type": "chairNode",
+    "position": { "x": 275, "y": 655 },
+    "data": { "label": "", "vacant": true }
+  },
+
+
+  {
+    "id": "L1",
+    "type": "chairNode",
+    "position": { "x": 40, "y": 150 },
+    "data": { "label": "", "vacant": true }
+  },
+  {
+    "id": "L2",
+    "type": "chairNode",
+    "position": { "x": 40, "y": 250 },
+    "data": { "label": "", "vacant": true }
+  },
+  {
+    "id": "L3",
+    "type": "chairNode",
+    "position": { "x": 40, "y": 350 },
+    "data": { "label": "", "vacant": true }
+  },
+  {
+    "id": "L4",
+    "type": "chairNode",
+    "position": { "x": 40, "y": 450 },
+    "data": { "label": "", "vacant": true }
+  },
+  {
+    "id": "L5",
+    "type": "chairNode",
+    "position": { "x": 40, "y": 550 },
+    "data": { "label": "", "vacant": true }
+  },
+
+
+  {
+    "id": "R1",
+    "type": "chairNode",
+    "position": { "x": 480, "y": 150 },
+    "data": { "label": "", "vacant": true }
+  },
+  {
+    "id": "R2",
+    "type": "chairNode",
+    "position": { "x": 480, "y": 250 },
+    "data": { "label": "", "vacant": true }
+  },
+  {
+    "id": "R3",
+    "type": "chairNode",
+    "position": { "x": 480, "y": 350 },
+    "data": { "label": "", "vacant": true }
+  },
+  {
+    "id": "R4",
+    "type": "chairNode",
+    "position": { "x": 480, "y": 450 },
+    "data": { "label": "", "vacant": true }
+  },
+  {
+    "id": "R5",
+    "type": "chairNode",
+    "position": { "x": 480, "y": 550 },
+    "data": { "label": "", "vacant": true }
+  }
+]
